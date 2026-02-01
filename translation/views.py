@@ -6,7 +6,7 @@ import asyncio
 from lingodotdev import LingoDotDevEngine
 
 @api_view(['POST'])
-def translate_text(request):
+async def translate_text(request):
     text = request.data.get('text')
     target_locale = request.data.get('target_locale', 'hi')  # Default to Hindi
     source_locale = request.data.get('source_locale', 'en')
@@ -18,17 +18,12 @@ def translate_text(request):
     if not api_key:
         return Response({'error': 'API key not configured'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
-    async def async_translate():
+    try:
         async with LingoDotDevEngine({"api_key": api_key}) as engine:
             result = await engine.localize_text(
                 text,
                 {"source_locale": source_locale, "target_locale": target_locale}
             )
-            return result
-
-    try:
-        # Run the async function synchronously
-        result = asyncio.run(async_translate())
-        return Response({'translated_text': result})
+            return Response({'translated_text': result})
     except Exception as e:
         return Response({'error': str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
