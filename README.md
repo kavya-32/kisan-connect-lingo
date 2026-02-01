@@ -99,11 +99,18 @@ Kisan-Connect uses Lingo.dev's AI localization engine to instantly translate and
 ## API Endpoints
 - `POST /api/translate/`: Translate text to selected language
 
+<<<<<<< HEAD
 ## License
 MIT License
+=======
+## Contributing
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
 
-## Demo
-[Link to demo video/screen recording]
+>>>>>>> 3e019e54a38679adeedbce4725637912c42c3f82
+
 
 ## Social Media
-Follow us on LinkedIn/Twitter for updates!
+Follow us on LinkedIn - https://www.linkedin.com/in/kavya-baghel/
