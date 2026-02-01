@@ -51,11 +51,7 @@ Kisan-Connect uses Lingo.dev's AI localization engine to instantly translate and
 3. Make your changes
 4. Submit a pull request
 
-## License
-MIT License
 
-## Demo
-[Link to demo video/screen recording]
 
 ## Social Media
-Follow us on LinkedIn/Twitter for updates!
+Follow us on LinkedIn - https://www.linkedin.com/in/kavya-baghel/
