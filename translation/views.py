@@ -2,11 +2,11 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
 import os
-import asyncio
 from lingodotdev import LingoDotDevEngine
+from asgiref.sync import async_to_sync
 
 @api_view(['POST'])
-async def translate_text(request):
+def translate_text(request):
     text = request.data.get('text')
     target_locale = request.data.get('target_locale', 'hi')  # Default to Hindi
     source_locale = request.data.get('source_locale', 'en')
@@ -18,12 +18,15 @@ async def translate_text(request):
     if not api_key:
         return Response({'error': 'API key not configured'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
-    try:
+    async def async_translate():
         async with LingoDotDevEngine({"api_key": api_key}) as engine:
-            result = await engine.localize_text(
+            return await engine.localize_text(
                 text,
                 {"source_locale": source_locale, "target_locale": target_locale}
             )
-            return Response({'translated_text': result})
+
+    try:
+        result = async_to_sync(async_translate)()
+        return Response({'translated_text': result})
     except Exception as e:
         return Response({'error': str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
