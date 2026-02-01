@@ -592,35 +592,36 @@ const resources = {
               }
             ]
           }
-        }
+        },
+      },
       languages: {
-          hi: "হিন্দি",
-          bn: "বাংলা",
-          te: "তেলুগু",
-          mr: "মারাঠি",
-          ta: "তামিল",
-          gu: "গুজরাটি"
-        }
+        hi: "হিন্দি",
+        bn: "বাংলা",
+        te: "তেলুগু",
+        mr: "মারাঠি",
+        ta: "তামিল",
+        gu: "গুজরাটি"
       }
     }
-  };
+  }
+};
 
-  i18n
+i18n
   .use(LanguageDetector)
-    .use(initReactI18next)
-    .init({
-      resources,
-      fallbackLng: 'en',
-      debug: false,
+  .use(initReactI18next)
+  .init({
+    resources,
+    fallbackLng: 'en',
+    debug: false,
 
-      interpolation: {
-        escapeValue: false,
-      },
+    interpolation: {
+      escapeValue: false,
+    },
 
-      detection: {
-        order: ['localStorage', 'navigator', 'htmlTag'],
-        caches: ['localStorage'],
-      },
-    });
+    detection: {
+      order: ['localStorage', 'navigator', 'htmlTag'],
+      caches: ['localStorage'],
+    },
+  });
 
-  export default i18n;
+export default i18n;
