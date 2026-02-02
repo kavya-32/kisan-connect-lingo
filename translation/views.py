@@ -2,8 +2,8 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
 import os
-import asyncio
 from lingodotdev import LingoDotDevEngine
+from asgiref.sync import async_to_sync
 
 @api_view(['POST'])
 def translate_text(request):
@@ -20,15 +20,13 @@ def translate_text(request):
 
     async def async_translate():
         async with LingoDotDevEngine({"api_key": api_key}) as engine:
-            result = await engine.localize_text(
+            return await engine.localize_text(
                 text,
                 {"source_locale": source_locale, "target_locale": target_locale}
             )
-            return result
 
     try:
-        # Run the async function synchronously
-        result = asyncio.run(async_translate())
+        result = async_to_sync(async_translate)()
         return Response({'translated_text': result})
     except Exception as e:
         return Response({'error': str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
